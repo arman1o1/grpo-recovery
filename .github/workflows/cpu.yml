@@ -1,0 +1,23 @@
+name: CPU recovery checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install CPU PyTorch
+        run: python -m pip install --index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+      - name: Check run configuration and writer locking
+        run: python -m unittest -v
+      - name: Compare interrupted and uninterrupted training
+        run: python benchmark.py --device cpu

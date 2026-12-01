@@ -1,0 +1,6 @@
+__pycache__/
+*.db
+*.db-journal
+*.db.lock
+*.db.lock-journal
+.venv/
